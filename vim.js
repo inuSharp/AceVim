@@ -347,6 +347,8 @@
           inVimSearchMode = true;
         }
         if (e.key === "Enter" || e.key === "Escape") {
+          // / 検索を確定したら、以降の n / N は vim 標準の / 検索の単語で行う。
+          if (e.key === "Enter" && inVimSearchMode) starSearchActive = false;
           inVimSearchMode = false;
         }
         if (inVimSearchMode) return;
